@@ -83,9 +83,11 @@ QWEN_LOOP_NATIVE=1 QWEN_LOOP_GATES="0.39023,0.2784" \
 
 ## Adapter weights
 
-The HF-format adapter (`adapter_model.safetensors`, 642 MB) and the exported GGUF LoRA
-(467 MB) are not in this repo. They are staged for `SV212/Qwen3.6-35B-A3B-Looped` on the
-Hugging Face Hub; see [`PUBLISHING.md`](PUBLISHING.md).
+The adapter is published on the Hugging Face Hub:
+**[SV212/Qwen3.6-35B-A3B-Looped](https://huggingface.co/SV212/Qwen3.6-35B-A3B-Looped)** —
+PEFT `adapter_model.safetensors` (673 MB), `router_weights.safetensors` (84 MB), loop gates,
+tokenizer, training log and the GGUF LoRA (`code-step200-lora-p1.gguf`, 489 MB).
+Weights are deliberately kept out of this git repo.
 
 ## Hardware and cost
 

@@ -1,8 +1,9 @@
 # Publishing
 
-## Hugging Face — `SV212/Qwen3.6-35B-A3B-Looped`
+## Hugging Face — `SV212/Qwen3.6-35B-A3B-Looped` (uploaded)
 
-The adapter is staged at `/tmp/opencode/hf-publish/sv212-qwen36-looped/` (about 1.2 GB).
+Published (public) at <https://huggingface.co/SV212/Qwen3.6-35B-A3B-Looped>.
+The bundle used for the upload lives at `/tmp/opencode/hf-publish/sv212-qwen36-looped/` (about 1.2 GB).
 It contains:
 
 | File | Size | What |
@@ -16,8 +17,7 @@ It contains:
 | `code-step200-lora-p1.gguf` | 467 MB | GGUF LoRA for llama.cpp (`--lora`) |
 | `README.md` | — | model card |
 
-The current token on this box is **read-only** (`403 Forbidden: You don't have the rights to
-create a model under the namespace "SV212"`), so the upload has to run with a write token:
+The default token on this box is read-only; a Write token was supplied for the upload. To re-upload:
 
 ```bash
 HF_TOKEN=<write-token> python3 - <<'PY'
