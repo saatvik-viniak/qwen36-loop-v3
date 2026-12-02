@@ -1,0 +1,6 @@
+benchmark,split_total,base_correct,base_n,looped_correct,looped_n,status
+HumanEval,164,155,164,154,164,complete
+LCB test6,40,27,40,35,40,complete
+AIME 2026,30,27,30,28,30,complete
+HMMT Feb 2026,33,26,33,28,33,complete
+GPQA Diamond,198,,,109,168,ongoing
