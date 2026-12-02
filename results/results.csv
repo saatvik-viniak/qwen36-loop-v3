@@ -3,7 +3,7 @@ HumanEval (164),"65,536 ctx/slot · max 8,192 out · greedy (T=0)",155,164,94.5,
 LCB test6 (40),"65,536 · max 60,000 · T=0.6, top_p 0.95, top_k 20, thinking ON",27,40,67.5,1529053,35,40,87.5,1100826,complete
 AIME 2026 (30),"65,536 · max 60,000 · T=1.0, pres=1.5, top_p 0.95, top_k 20, thinking ON",27,30,90.0,1042531,28,30,93.3,879336,complete
 HMMT Feb 2026 (33),"65,536 · max 60,000 · T=1.0, pres=1.5, top_p 0.95, top_k 20, thinking ON",26,33,78.8,1327105,28,33,84.8,1190868,complete
-GPQA Diamond (198),"65,536 · max 32,768 · T=0.6 p.95 k20 thinking",,,,,134,194,69.1,3534788,ongoing
+GPQA Diamond (198),"65,536 · max 32,768 · T=0.6 p.95 k20 thinking",,,,,135,198,68.2,3647834,ongoing
 MMLU-Pro (700 stratified),"65,536 · max 16,384 · T=0.6 p.95 k20",,,,,0,0,,,ongoing
 SuperGPQA (500 stratified),"65,536 · max 16,384 · T=0.6 p.95 k20",,,,,0,0,,,ongoing
 Terminal-Bench 2.1 (89),Docker 8 concurrent 4096/turn,,,,,,,,,not run
