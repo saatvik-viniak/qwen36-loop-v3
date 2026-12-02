@@ -1,0 +1,129 @@
+{
+ "generated": 1796228126,
+ "generated_str": "2026-12-02 10:15 CST",
+ "cards": [
+  {
+   "name": "HumanEval",
+   "sub": "Python code generation \u00b7 164 problems",
+   "total": 164,
+   "cfg": "65,536 \u00b7 8,192 out \u00b7 greedy",
+   "base": {
+    "ok": 155,
+    "n": 164,
+    "tok": 425694,
+    "avg": 2596
+   },
+   "loop": {
+    "ok": 154,
+    "n": 164,
+    "tok": 280759,
+    "avg": 1541
+   },
+   "status": "complete",
+   "delta": -0.6
+  },
+  {
+   "name": "LiveCodeBench v6",
+   "sub": "Competitive coding \u00b7 test6 split \u00b7 40 problems",
+   "total": 40,
+   "cfg": "65,536 \u00b7 60k out \u00b7 T=0.6 \u00b7 thinking",
+   "base": {
+    "ok": 27,
+    "n": 40,
+    "tok": 1529053,
+    "avg": 37708
+   },
+   "loop": {
+    "ok": 35,
+    "n": 40,
+    "tok": 1100826,
+    "avg": 27002
+   },
+   "status": "complete",
+   "delta": 20.0
+  },
+  {
+   "name": "AIME 2026",
+   "sub": "Competition mathematics \u00b7 30 problems",
+   "total": 30,
+   "cfg": "65,536 \u00b7 60k out \u00b7 T=1.0 \u00b7 pres 1.5",
+   "base": {
+    "ok": 27,
+    "n": 30,
+    "tok": 1042531,
+    "avg": 34600
+   },
+   "loop": {
+    "ok": 28,
+    "n": 30,
+    "tok": 879336,
+    "avg": 29160
+   },
+   "status": "complete",
+   "delta": 3.3
+  },
+  {
+   "name": "HMMT Feb 2026",
+   "sub": "Harvard\u2013MIT Mathematics Tournament \u00b7 33 problems",
+   "total": 33,
+   "cfg": "65,536 \u00b7 60k out \u00b7 T=1.0 \u00b7 pres 1.5",
+   "base": {
+    "ok": 26,
+    "n": 33,
+    "tok": 1327105,
+    "avg": 40094
+   },
+   "loop": {
+    "ok": 28,
+    "n": 33,
+    "tok": 1190868,
+    "avg": 35966
+   },
+   "status": "complete",
+   "delta": 6.1
+  },
+  {
+   "name": "GPQA Diamond",
+   "sub": "Graduate-level science \u00b7 198 problems",
+   "total": 198,
+   "cfg": "65,536 \u00b7 32,768 out \u00b7 T=0.6 \u00b7 thinking",
+   "base": null,
+   "loop": {
+    "ok": 126,
+    "n": 186,
+    "tok": 3415894,
+    "avg": 18109
+   },
+   "status": "running",
+   "delta": null
+  },
+  {
+   "name": "SuperGPQA",
+   "sub": "500 stratified problems",
+   "total": 500,
+   "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
+   "base": null,
+   "loop": null,
+   "status": "queued",
+   "delta": null
+  },
+  {
+   "name": "MMLU-Pro",
+   "sub": "700 stratified \u00b7 50\u00d714 categories",
+   "total": 700,
+   "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
+   "base": null,
+   "loop": null,
+   "status": "queued",
+   "delta": null
+  }
+ ],
+ "summary": {
+  "base_ok": 235,
+  "base_n": 267,
+  "loop_ok": 245,
+  "loop_n": 267,
+  "base_tok": 4324383,
+  "loop_tok": 3451789
+ }
+}
