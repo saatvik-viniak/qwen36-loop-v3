@@ -14,7 +14,6 @@ It contains:
 | `gates.txt` | 15 B | learned loop gates `0.39023,0.2784` |
 | `tokenizer.json`, `tokenizer_config.json`, `chat_template.jinja` | 20 MB | tokenizer carried with the adapter |
 | `train_log.jsonl`, `train_meta.json` | 74 KB | full training log and stage-3 config |
-| `code-step200-lora-p1.gguf` | 467 MB | GGUF LoRA for llama.cpp (`--lora`) |
 | `README.md` | — | model card |
 
 The default token on this box is read-only; a Write token was supplied for the upload. To re-upload:
