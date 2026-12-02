@@ -85,9 +85,28 @@ QWEN_LOOP_NATIVE=1 QWEN_LOOP_GATES="0.39023,0.2784" \
 
 The adapter is published on the Hugging Face Hub:
 **[SV212/Qwen3.6-35B-A3B-Looped](https://huggingface.co/SV212/Qwen3.6-35B-A3B-Looped)** —
-PEFT `adapter_model.safetensors` (673 MB), `router_weights.safetensors` (84 MB), loop gates,
-tokenizer, training log and the GGUF LoRA (`code-step200-lora-p1.gguf`, 489 MB).
+PEFT `adapter_model.safetensors` (673 MB) plus `router_weights.safetensors` (84 MB) — **757 MB
+total** (722 MiB) — with the loop gates, tokenizer and full training log. Only the final
+step-600 adapter is published; the earlier step-200 checkpoint is not.
 Weights are deliberately kept out of this git repo.
+
+## Citation
+
+If you use this model or the code in this repo, please cite it:
+
+```bibtex
+@software{viniak2026qwen36loopv3,
+  author  = {Viniak, Saatvik},
+  title   = {{Qwen3.6-35B-A3B Loop-V3}: Layer Looping with a Trained LoRA Adapter},
+  year    = {2026},
+  month   = {12},
+  url     = {https://github.com/saatvik-viniak/qwen36-loop-v3},
+  note    = {Adapter: https://huggingface.co/SV212/Qwen3.6-35B-A3B-Looped}
+}
+```
+
+Machine-readable metadata is in [`CITATION.cff`](CITATION.cff). The base model is
+`Qwen/Qwen3.6-35B-A3B` (Apache-2.0); please cite that work too.
 
 ## Hardware and cost
 

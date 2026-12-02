@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this model, adapter or code, please cite it as below."
+title: "Qwen3.6-35B-A3B Loop-V3: layer looping with a trained LoRA adapter"
+type: software
+authors:
+  - family-names: viniak
+    given-names: saatvik
+    alias: saatvik-viniak
+    website: "https://github.com/saatvik-viniak"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/saatvik-viniak/qwen36-loop-v3"
+url: "https://huggingface.co/SV212/Qwen3.6-35B-A3B-Looped"
+abstract: >-
+  A layer-looped Qwen3.6-35B-A3B: inner layers 12-27 are executed three times with
+  learned per-block gates (40 -> 72 effective layers), and a rank-256 LoRA with unfrozen
+  MoE routers is trained over the looped graph. Benchmarked against stock UD-Q4_K_XL on
+  HumanEval, LiveCodeBench test6, AIME 2026 and HMMT Feb 2026.
+keywords:
+  - qwen3.6
+  - moe
+  - layer-looping
+  - recurrent-depth
+  - lora
+  - llama.cpp
