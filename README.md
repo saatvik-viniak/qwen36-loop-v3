@@ -6,6 +6,8 @@ Layer looping + a trained LoRA adapter on top of
 (40 layers -> 72 effective layers), and a rank-256 LoRA (band + outer + router adapters)
 is trained over the looped graph.
 
+**Live dashboard:** <https://saatvik-viniak.github.io/qwen36-loop-v3/> (regenerated every 10 min from `results/*.jsonl`).
+
 **Result:** looping + adapter trades a little code-format robustness for a large gain on
 competition math and on the harder code-generation split (LCB test6 67.5% -> 87.5%,
 HMMT 78.8% -> 84.8%, AIME 90.0% -> 93.3%) while HumanEval stays flat within noise
