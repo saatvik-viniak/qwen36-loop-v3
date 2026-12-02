@@ -58,10 +58,13 @@ def main():
 
     g = stats("v3_gpqa_diamond.jsonl")
     if g:
+        state = "complete" if g[1] >= 198 else "**ongoing**"
+        sep = " · " if g[1] >= 198 else " — "
+        tail = "" if g[1] >= 198 else " — **ongoing**"
         lines.append(
             f"| GPQA Diamond (198) | 65,536 · max 32,768 · T=0.6, top_p 0.95, top_k 20, thinking ON "
             f"| [not run] | **{g[0]}/{g[1]} of 198 ({100 * g[0] / g[1]:.1f}%)** · {g[2] / 1e6:.2f}M tok "
-            f"· avg {g[3] / 1e3:.1f}k — **ongoing** |")
+            f"· avg {g[3] / 1e3:.1f}k{tail} |")
     else:
         lines.append("| GPQA Diamond (198) | 65,536 · max 32,768 · T=0.6, top_p 0.95, top_k 20, thinking ON | [not run] | [not run] |")
 
@@ -86,7 +89,7 @@ def main():
                         v[0], v[1], round(100 * v[0] / v[1], 1), v[2], "complete"])
         if g:
             w.writerow(["GPQA Diamond (198)", "65,536 · max 32,768 · T=0.6 p.95 k20 thinking", "", "", "", "",
-                        g[0], g[1], round(100 * g[0] / g[1], 1), g[2], "ongoing"])
+                        g[0], g[1], round(100 * g[0] / g[1], 1), g[2], "complete" if g[1] >= 198 else "ongoing"])
         w.writerow(["MMLU-Pro (700 stratified)", "65,536 · max 16,384 · T=0.6 p.95 k20", "", "", "", "", 0, 0, "", "", "ongoing"])
         w.writerow(["SuperGPQA (500 stratified)", "65,536 · max 16,384 · T=0.6 p.95 k20", "", "", "", "", 0, 0, "", "", "ongoing"])
         w.writerow(["Terminal-Bench 2.1 (89)", "Docker 8 concurrent 4096/turn", "", "", "", "", "", "", "", "", "not run"])
