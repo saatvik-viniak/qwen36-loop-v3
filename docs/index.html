@@ -1,5 +1,120 @@
-<!doctype html><meta charset="utf-8">
-<title>Qwen3.6-35B-A3B Loop-V3 dashboard</title>
-<meta http-equiv="refresh" content="0; url=https://saatvik-viniak.github.io/">
-<script>location.replace("https://saatvik-viniak.github.io/");</script>
-<p>Moved to <a href="https://saatvik-viniak.github.io/">https://saatvik-viniak.github.io/</a></p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.6-35B-A3B Loop-V3 — live benchmarks</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0f1116; color:#e8e8ee;
+         font:15px/1.5 ui-sans-serif, -apple-system, "Segoe UI", Inter, system-ui, sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:36px 22px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:-0.01em; }
+  .lede { color:#9b9baa; margin:0 0 4px; }
+  .meta { color:#6f6f7e; font-size:13px; }
+  a { color:#b9a2d3; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 26px; }
+  .stat { background:#171a22; border:1px solid #232734; border-radius:12px; padding:14px 18px; }
+  .stat b { display:block; font-size:20px; }
+  .stat span { color:#8d8d9c; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th { text-align:left; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+        color:#7c7c8c; font-weight:600; padding:0 10px 10px; }
+  td { padding:14px 10px; border-top:1px solid #1e222d; vertical-align:top; }
+  .bname { font-weight:650; font-size:15.5px; }
+  .sub { color:#8d8d9c; font-size:12.5px; }
+  .cfg { max-width:250px; }
+  .score { font-weight:700; font-size:16px; }
+  .score.good { color:#7fd18f; } .score.mid { color:#e0c46c; } .score.low { color:#e08a7a; }
+  .na { color:#5d5d6b; }
+  .delta.up { color:#7fd18f; font-weight:600; }
+  .delta.down { color:#e08a7a; font-weight:600; }
+  .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px;
+           border:1px solid; }
+  .pill.ok { color:#7fd18f; border-color:#2c4a35; background:#152019; }
+  .pill.run { color:#e8b56a; border-color:#4a3a22; background:#1f1a12; }
+  .pill.wait { color:#9b9baa; border-color:#2a2e3a; background:#171a22; }
+  footer { margin-top:30px; color:#6f6f7e; font-size:12.5px; }
+  @media (max-width:760px) { .cfg { display:none; } }
+</style></head><body><div class="wrap">
+  <h1>Qwen3.6-35B-A3B Loop-V3</h1>
+  <p class="lede">Base (stock UD-Q4_K_XL, 40 layers) vs looped (layers 12–27 ×3, 72 effective, 757 MB adapter). Same engine, slots, KV and sampling per benchmark.</p>
+  <p class="meta">Updated 2026-12-02 10:31 CST · 3× V100-16GB · llama.cpp · 8×64K slots · q8_0 KV ·
+     <a href="https://github.com/saatvik-viniak/qwen36-loop-v3">repo</a> ·
+     <a href="https://huggingface.co/SV212/Qwen3.6-35B-A3B-Looped">adapter</a></p>
+
+  <div class="bar">
+    <div class="stat"><b>235/267</b><span>base, 4 paired benchmarks</span></div>
+    <div class="stat"><b>245/267</b><span>looped, same problems</span></div>
+    <div class="stat"><b>-20.2%</b><span>completion tokens</span></div>
+    <div class="stat"><b>4.32M → 3.45M</b><span>tokens generated</span></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Benchmark</th><th>Config &amp; sampling</th><th>Base (Q4, no loop)</th><th>Loop-V3 (Q4)</th><th>Δ</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="bench"><div class="bname">HumanEval</div><div class="sub">Python code generation · 164 problems</div></td>
+        <td class="cfg sub">65,536 · 8,192 out · greedy</td>
+        <td><span class="score good">155/164</span><div class="sub">94.5% · 426k tok</div></td>
+        <td><span class="score good">154/164</span><div class="sub">93.9% · 281k tok</div></td>
+        <td><span class="delta down">-0.6 pp</span></td>
+        <td><span class="pill ok">complete</span></td>
+      </tr>
+      <tr>
+        <td class="bench"><div class="bname">LiveCodeBench v6</div><div class="sub">Competitive coding · test6 split · 40 problems</div></td>
+        <td class="cfg sub">65,536 · 60k out · T=0.6 · thinking</td>
+        <td><span class="score low">27/40</span><div class="sub">67.5% · 1.53M tok</div></td>
+        <td><span class="score good">35/40</span><div class="sub">87.5% · 1.10M tok</div></td>
+        <td><span class="delta up">+20.0 pp</span></td>
+        <td><span class="pill ok">complete</span></td>
+      </tr>
+      <tr>
+        <td class="bench"><div class="bname">AIME 2026</div><div class="sub">Competition mathematics · 30 problems</div></td>
+        <td class="cfg sub">65,536 · 60k out · T=1.0 · pres 1.5</td>
+        <td><span class="score good">27/30</span><div class="sub">90.0% · 1.04M tok</div></td>
+        <td><span class="score good">28/30</span><div class="sub">93.3% · 879k tok</div></td>
+        <td><span class="delta up">+3.3 pp</span></td>
+        <td><span class="pill ok">complete</span></td>
+      </tr>
+      <tr>
+        <td class="bench"><div class="bname">HMMT Feb 2026</div><div class="sub">Harvard–MIT Mathematics Tournament · 33 problems</div></td>
+        <td class="cfg sub">65,536 · 60k out · T=1.0 · pres 1.5</td>
+        <td><span class="score mid">26/33</span><div class="sub">78.8% · 1.33M tok</div></td>
+        <td><span class="score mid">28/33</span><div class="sub">84.8% · 1.19M tok</div></td>
+        <td><span class="delta up">+6.1 pp</span></td>
+        <td><span class="pill ok">complete</span></td>
+      </tr>
+      <tr>
+        <td class="bench"><div class="bname">GPQA Diamond</div><div class="sub">Graduate-level science · 198 problems</div></td>
+        <td class="cfg sub">65,536 · 32,768 out · T=0.6 · thinking</td>
+        <td class="na">[not run]</td>
+        <td><span class="score low">134/194</span><div class="sub">69.1% · 3.53M tok</div></td>
+        <td><span class="sub">—</span></td>
+        <td><span class="pill run">ongoing</span></td>
+      </tr>
+      <tr>
+        <td class="bench"><div class="bname">SuperGPQA</div><div class="sub">500 stratified problems</div></td>
+        <td class="cfg sub">65,536 · 16,384 out · T=0.6</td>
+        <td class="na">[not run]</td>
+        <td><span class="score low">0/0</span><div class="sub">0.0% · 0k tok</div></td>
+        <td><span class="sub">—</span></td>
+        <td><span class="pill wait">queued</span></td>
+      </tr>
+      <tr>
+        <td class="bench"><div class="bname">MMLU-Pro</div><div class="sub">700 stratified · 50×14 categories</div></td>
+        <td class="cfg sub">65,536 · 16,384 out · T=0.6</td>
+        <td class="na">[not run]</td>
+        <td><span class="score low">0/0</span><div class="sub">0.0% · 0k tok</div></td>
+        <td><span class="sub">—</span></td>
+        <td><span class="pill wait">queued</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    GPQA Diamond is still generating; its score is correct/answered so far against the 198-problem split.
+    SuperGPQA and MMLU-Pro run after GPQA. Terminal-Bench 2.1 and SWE-bench Lite have not been run.
+    Raw per-problem rows: <a href="https://github.com/saatvik-viniak/qwen36-loop-v3/tree/main/results">results/</a>.
+    This page is regenerated from those files and republished automatically.
+  </footer>
+</div></body></html>
