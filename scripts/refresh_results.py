@@ -69,7 +69,11 @@ def main():
         lines.append("| GPQA Diamond (198) | 65,536 · max 32,768 · T=0.6, top_p 0.95, top_k 20, thinking ON | [not run] | [not run] |")
 
     lines += [
-        "| SuperGPQA (500 stratified) | 65,536 · max 16,384 · T=0.6, top_p 0.95, top_k 20, thinking ON | [not run] | running 0/500 — **ongoing** |",
+        (lambda sg: (f"| SuperGPQA (500 stratified) | 65,536 · max 16,384 · T=0.6, top_p 0.95, top_k 20, thinking ON "
+                      f"| [not run] | **{sg[0]}/{sg[1]} of 500 ({100*sg[0]/sg[1]:.1f}%)** · {sg[2]/1e6:.2f}M tok"
+                      f"{' — **ongoing**' if sg[1] < 500 else ''} |") if sg else
+                     "| SuperGPQA (500 stratified) | 65,536 · max 16,384 · T=0.6, thinking ON | [not run] | [not run] |"
+        )(stats("v3_supergpqa_500.jsonl")),
         "| Terminal-Bench 2.1 (89) | Docker · mini-swe-agent | cancelled | cancelled |",
         "| SWE-bench Lite (300) | Docker · 8 workers | cancelled | cancelled |",
         "", "## Raw rows", "",
