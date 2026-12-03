@@ -64,11 +64,6 @@ def main():
         "cfg": "65,536 · 16,384 out · T=0.6", "base": None,
         "loop": stats("v3_supergpqa_500.jsonl"), "status": "queued", "delta": None,
     })
-    cards.append({
-        "name": "MMLU-Pro", "sub": "700 stratified · 50×14 categories", "total": 700,
-        "cfg": "65,536 · 16,384 out · T=0.6", "base": None,
-        "loop": stats("v3_mmlu_pro_700.jsonl"), "status": "queued", "delta": None,
-    })
 
     tb = sum(int(c["loop"]["ok"]) for c in cards[:4])
     tn = sum(int(c["loop"]["n"]) for c in cards[:4])
@@ -169,7 +164,7 @@ def main():
 
   <footer>
     GPQA Diamond is still generating; its score is correct/answered so far against the 198-problem split.
-    SuperGPQA and MMLU-Pro run after GPQA. Terminal-Bench 2.1 and SWE-bench Lite have not been run.
+    SuperGPQA runs after GPQA. MMLU-Pro and Terminal-Bench were cancelled.
     Raw per-problem rows: <a href="https://github.com/saatvik-viniak/qwen36-loop-v3/tree/main/results">results/</a>.
     This page is regenerated from those files and republished automatically.
   </footer>
