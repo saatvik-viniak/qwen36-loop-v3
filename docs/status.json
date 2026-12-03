@@ -1,6 +1,6 @@
 {
- "generated": 1796258523,
- "generated_str": "2026-12-02 18:42 CST",
+ "generated": 1796259124,
+ "generated_str": "2026-12-02 18:52 CST",
  "cards": [
   {
    "name": "HumanEval",
@@ -119,10 +119,10 @@
    "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
    "base": null,
    "loop": {
-    "ok": 44,
-    "n": 60,
-    "tok": 424833,
-    "avg": 6823
+    "ok": 54,
+    "n": 74,
+    "tok": 514230,
+    "avg": 6699
    },
    "status": "queued",
    "delta": null
