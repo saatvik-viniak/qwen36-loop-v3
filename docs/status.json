@@ -1,6 +1,6 @@
 {
- "generated": 1796271132,
- "generated_str": "2026-12-02 22:12 CST",
+ "generated": 1796271483,
+ "generated_str": "2026-12-02 22:18 CST",
  "cards": [
   {
    "name": "HumanEval",
@@ -81,51 +81,6 @@
    },
    "status": "complete",
    "delta": 6.1
-  },
-  {
-   "name": "GPQA Diamond",
-   "sub": "Graduate-level science \u00b7 198 problems",
-   "total": 198,
-   "cfg": "65,536 \u00b7 32,768 out \u00b7 T=0.6 \u00b7 thinking",
-   "base": null,
-   "loop": {
-    "ok": 135,
-    "n": 198,
-    "tok": 3647834,
-    "avg": 18169
-   },
-   "status": "running",
-   "delta": null
-  },
-  {
-   "name": "SuperGPQA",
-   "sub": "500 stratified problems",
-   "total": 500,
-   "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
-   "base": null,
-   "loop": {
-    "ok": 208,
-    "n": 500,
-    "tok": 5149106,
-    "avg": 10025
-   },
-   "status": "queued",
-   "delta": null
-  },
-  {
-   "name": "SuperGPQA",
-   "sub": "500 stratified problems",
-   "total": 500,
-   "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
-   "base": null,
-   "loop": {
-    "ok": 208,
-    "n": 500,
-    "tok": 5149106,
-    "avg": 10025
-   },
-   "status": "queued",
-   "delta": null
   }
  ],
  "summary": {

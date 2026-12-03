@@ -57,23 +57,7 @@ def main():
         lines.append(f"| {name} | {cfg} | {fmt(stats(bf))} | {fmt(stats(vf))} |")
 
     g = stats("v3_gpqa_diamond.jsonl")
-    if g:
-        state = "complete" if g[1] >= 198 else "**ongoing**"
-        sep = " · " if g[1] >= 198 else " — "
-        tail = "" if g[1] >= 198 else " — **ongoing**"
-        lines.append(
-            f"| GPQA Diamond (198) | 65,536 · max 32,768 · T=0.6, top_p 0.95, top_k 20, thinking ON "
-            f"| [not run] | **{g[0]}/{g[1]} of 198 ({100 * g[0] / g[1]:.1f}%)** · {g[2] / 1e6:.2f}M tok "
-            f"· avg {g[3] / 1e3:.1f}k{tail} |")
-    else:
-        lines.append("| GPQA Diamond (198) | 65,536 · max 32,768 · T=0.6, top_p 0.95, top_k 20, thinking ON | [not run] | [not run] |")
-
     lines += [
-        (lambda sg: (f"| SuperGPQA (500 stratified) | 65,536 · max 16,384 · T=0.6, top_p 0.95, top_k 20, thinking ON "
-                      f"| [not run] | **{sg[0]}/{sg[1]} of 500 ({100*sg[0]/sg[1]:.1f}%)** · {sg[2]/1e6:.2f}M tok"
-                      f"{' — **ongoing**' if sg[1] < 500 else ''} |") if sg else
-                     "| SuperGPQA (500 stratified) | 65,536 · max 16,384 · T=0.6, thinking ON | [not run] | [not run] |"
-        )(stats("v3_supergpqa_500.jsonl")),
         "| Terminal-Bench 2.1 (89) | Docker · mini-swe-agent | cancelled | cancelled |",
         "| SWE-bench Lite (300) | Docker · 8 workers | cancelled | cancelled |",
         "", "## Raw rows", "",
@@ -90,12 +74,8 @@ def main():
             b, v = stats(bf), stats(vf)
             w.writerow([name, cfg, b[0], b[1], round(100 * b[0] / b[1], 1), b[2],
                         v[0], v[1], round(100 * v[0] / v[1], 1), v[2], "complete"])
-        if g:
-            w.writerow(["GPQA Diamond (198)", "65,536 · max 32,768 · T=0.6 p.95 k20 thinking", "", "", "", "",
-                        g[0], g[1], round(100 * g[0] / g[1], 1), g[2], "complete" if g[1] >= 198 else "ongoing"])
-        w.writerow(["SuperGPQA (500 stratified)", "65,536 · max 16,384 · T=0.6 p.95 k20", "", "", "", "", 0, 0, "", "", "ongoing"])
-        w.writerow(["Terminal-Bench 2.1 (89)", "Docker 8 concurrent 4096/turn", "", "", "", "", "", "", "", "", "not run"])
-        w.writerow(["SWE-bench Lite (300)", "Docker 8 workers 4096/turn", "", "", "", "", "", "", "", "", "not run"])
+        w.writerow(["Terminal-Bench 2.1 (89)", "Docker 8 concurrent 4096/turn", "", "", "", "", "", "", "", "", "cancelled"])
+        w.writerow(["SWE-bench Lite (300)", "Docker 8 workers 4096/turn", "", "", "", "", "", "", "", "", "cancelled"])
     print(f"wrote results/RESULTS.md and results/results.csv ({stamp})")
 
 

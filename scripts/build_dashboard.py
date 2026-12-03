@@ -46,24 +46,6 @@ def main():
             "delta": round(100 * v["ok"] / v["n"] - 100 * b["ok"] / b["n"], 1),
         })
 
-    g = stats("v3_gpqa_diamond.jsonl")
-    cards.append({
-        "name": "GPQA Diamond", "sub": "Graduate-level science · 198 problems", "total": 198,
-        "cfg": "65,536 · 32,768 out · T=0.6 · thinking",
-        "base": None,
-        "loop": g, "status": "running",
-        "delta": None,
-    })
-    cards.append({
-        "name": "SuperGPQA", "sub": "500 stratified problems", "total": 500,
-        "cfg": "65,536 · 16,384 out · T=0.6", "base": None,
-        "loop": stats("v3_supergpqa_500.jsonl"), "status": "queued", "delta": None,
-    })
-    cards.append({
-        "name": "SuperGPQA", "sub": "500 stratified problems", "total": 500,
-        "cfg": "65,536 · 16,384 out · T=0.6", "base": None,
-        "loop": stats("v3_supergpqa_500.jsonl"), "status": "queued", "delta": None,
-    })
 
     tb = sum(int(c["loop"]["ok"]) for c in cards[:4])
     tn = sum(int(c["loop"]["n"]) for c in cards[:4])
