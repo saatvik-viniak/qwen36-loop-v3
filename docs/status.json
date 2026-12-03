@@ -1,6 +1,6 @@
 {
- "generated": 1796263927,
- "generated_str": "2026-12-02 20:12 CST",
+ "generated": 1796264527,
+ "generated_str": "2026-12-02 20:22 CST",
  "cards": [
   {
    "name": "HumanEval",
@@ -123,21 +123,6 @@
     "n": 500,
     "tok": 5149106,
     "avg": 10025
-   },
-   "status": "queued",
-   "delta": null
-  },
-  {
-   "name": "MMLU-Pro",
-   "sub": "700 stratified \u00b7 50\u00d714 categories",
-   "total": 700,
-   "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
-   "base": null,
-   "loop": {
-    "ok": 142,
-    "n": 194,
-    "tok": 1327315,
-    "avg": 6608
    },
    "status": "queued",
    "delta": null
