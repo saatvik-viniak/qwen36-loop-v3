@@ -60,6 +60,11 @@ def main():
         "loop": stats("v3_supergpqa_500.jsonl"), "status": "queued", "delta": None,
     })
     cards.append({
+        "name": "SuperGPQA", "sub": "500 stratified problems", "total": 500,
+        "cfg": "65,536 · 16,384 out · T=0.6", "base": None,
+        "loop": stats("v3_supergpqa_500.jsonl"), "status": "queued", "delta": None,
+    })
+    cards.append({
         "name": "MMLU-Pro", "sub": "700 stratified · 50×14 categories", "total": 700,
         "cfg": "65,536 · 16,384 out · T=0.6", "base": None,
         "loop": stats("v3_mmlu_pro_700.jsonl"), "status": "queued", "delta": None,

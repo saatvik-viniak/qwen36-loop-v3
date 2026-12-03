@@ -1,6 +1,6 @@
 {
- "generated": 1796263327,
- "generated_str": "2026-12-02 20:02 CST",
+ "generated": 1796263927,
+ "generated_str": "2026-12-02 20:12 CST",
  "cards": [
   {
    "name": "HumanEval",
@@ -95,6 +95,21 @@
     "avg": 18169
    },
    "status": "running",
+   "delta": null
+  },
+  {
+   "name": "SuperGPQA",
+   "sub": "500 stratified problems",
+   "total": 500,
+   "cfg": "65,536 \u00b7 16,384 out \u00b7 T=0.6",
+   "base": null,
+   "loop": {
+    "ok": 208,
+    "n": 500,
+    "tok": 5149106,
+    "avg": 10025
+   },
+   "status": "queued",
    "delta": null
   },
   {

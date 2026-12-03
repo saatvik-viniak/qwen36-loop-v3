@@ -1,6 +1,6 @@
 # Benchmark results
 
-Snapshot: 2026-12-02 20:02 CST. Base = stock `UD-Q4_K_XL` (40 layers, no loop, no adapter). Loop-V3 = native loop (band 12-27, 3 passes, gates 0.39023/0.2784) + step-600 adapter. Same engine build, same slots/KV, same sampling per benchmark. Token volume = prompt + completion tokens for that run.
+Snapshot: 2026-12-02 20:12 CST. Base = stock `UD-Q4_K_XL` (40 layers, no loop, no adapter). Loop-V3 = native loop (band 12-27, 3 passes, gates 0.39023/0.2784) + step-600 adapter. Same engine build, same slots/KV, same sampling per benchmark. Token volume = prompt + completion tokens for that run.
 
 | Benchmark | Config & sampling | Base (stock Q4, no loop) | Loop-V3 (step600, native loop) |
 |---|---|---|---|
@@ -9,10 +9,9 @@ Snapshot: 2026-12-02 20:02 CST. Base = stock `UD-Q4_K_XL` (40 layers, no loop, n
 | AIME 2026 (30) | 65,536 · max 60,000 · T=1.0, pres=1.5, top_p 0.95, top_k 20, thinking ON | **27/30 (90.0%)** · 1.04M tok · avg 34.6k | **28/30 (93.3%)** · 879k tok · avg 29.2k |
 | HMMT Feb 2026 (33) | 65,536 · max 60,000 · T=1.0, pres=1.5, top_p 0.95, top_k 20, thinking ON | **26/33 (78.8%)** · 1.33M tok · avg 40.1k | **28/33 (84.8%)** · 1.19M tok · avg 36.0k |
 | GPQA Diamond (198) | 65,536 · max 32,768 · T=0.6, top_p 0.95, top_k 20, thinking ON | [not run] | **135/198 of 198 (68.2%)** · 3.65M tok · avg 18.2k |
-| MMLU-Pro (700 stratified) | 65,536 · max 16,384 · 50x14 categories · T=0.6, top_p 0.95, top_k 20 | [not run] | running 0/700 — **ongoing** |
 | SuperGPQA (500 stratified) | 65,536 · max 16,384 · T=0.6, top_p 0.95, top_k 20, thinking ON | [not run] | running 0/500 — **ongoing** |
-| Terminal-Bench 2.1 (89) | Docker · mini-swe-agent · 8 concurrent · 4,096 out/turn | [not run] | [not run] |
-| SWE-bench Lite (300) | Docker · 8 workers · 4,096 out/turn | [not run] | [not run] |
+| Terminal-Bench 2.1 (89) | Docker · mini-swe-agent | cancelled | cancelled |
+| SWE-bench Lite (300) | Docker · 8 workers | cancelled | cancelled |
 
 ## Raw rows
 
