@@ -1,6 +1,6 @@
 # Benchmark results
 
-Snapshot: 2026-12-03 19:33 CST. Base = stock `UD-Q4_K_XL` (40 layers, no loop, no adapter). Loop-V3 = native loop (band 12-27, 3 passes, gates 0.39023/0.2784) + step-600 adapter. Same engine build, same slots/KV, same sampling per benchmark. Token volume = prompt + completion tokens for that run.
+Snapshot: 2026-12-03 19:43 CST. Base = stock `UD-Q4_K_XL` (40 layers, no loop, no adapter). Loop-V3 = native loop (band 12-27, 3 passes, gates 0.39023/0.2784) + step-600 adapter. Same engine build, same slots/KV, same sampling per benchmark. Token volume = prompt + completion tokens for that run.
 
 | Benchmark | Config & sampling | Base (stock Q4, no loop) | Loop-V3 (step600, native loop) |
 |---|---|---|---|
